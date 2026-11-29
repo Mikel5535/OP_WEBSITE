@@ -325,6 +325,82 @@
   });
 })();
 
+/* ---------- Concierge Bot ------------------------------------ */
+(() => {
+  const CSS = `
+.concierge-wrap{position:fixed;bottom:28px;right:28px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.concierge-btn{width:56px;height:56px;border-radius:50%;background:#111418;border:2px solid #D8C18A;box-shadow:0 0 0 4px rgba(216,193,138,.18),0 4px 20px rgba(0,0,0,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#D8C18A;transition:box-shadow .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}
+.concierge-btn:hover{box-shadow:0 0 0 6px rgba(216,193,138,.28),0 6px 28px rgba(0,0,0,.65);transform:translateY(-2px)}
+.concierge-btn:focus-visible{outline:2px solid #E8D5A0;outline-offset:4px}
+.concierge-btn[aria-expanded=true]{background:#D8C18A;color:#0A0C0F}
+.concierge-panel{width:320px;background:#111418;border:1px solid rgba(216,193,138,.35);border-radius:16px;box-shadow:0 8px 48px rgba(0,0,0,.7);overflow:hidden;transform-origin:bottom right;animation:bot-open .28s cubic-bezier(.16,1,.3,1) both}
+.concierge-panel[hidden]{display:none}
+@keyframes bot-open{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.concierge-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #2A2820;background:#0A0C0F}
+.concierge-head-left{display:flex;align-items:center;gap:10px}
+.concierge-avatar{width:34px;height:34px;border-radius:50%;background:#D8C18A;display:flex;align-items:center;justify-content:center;color:#0A0C0F;font:700 1rem 'Azeret Mono','Courier New',monospace;flex:0 0 34px}
+.concierge-title{color:#F0EDE6;font:600 .78rem/1.3 'Azeret Mono','Courier New',monospace}
+.concierge-sub{color:#A09880;font:400 .68rem/1.4 'Azeret Mono','Courier New',monospace;margin-top:2px}
+.concierge-close{width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid #2A2820;cursor:pointer;color:#A09880;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.concierge-close:hover{background:#2A2820;color:#F0EDE6}
+.concierge-body{padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.concierge-msg{background:#0A0C0F;border:1px solid #2A2820;border-radius:10px;padding:14px;color:#A09880;font-size:.83rem;line-height:1.65}
+.concierge-msg strong{display:block;color:#F0EDE6;font-family:'Azeret Mono','Courier New',monospace;font-size:.72rem;letter-spacing:.1em;margin-bottom:6px}
+.concierge-actions{display:flex;flex-direction:column;gap:8px}
+.concierge-link{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid #2A2820;border-radius:8px;background:#0A0C0F;color:#D8C18A;font:500 .75rem/1.3 'Azeret Mono','Courier New',monospace;text-decoration:none;transition:border-color .2s,background .2s}
+.concierge-link:hover{border-color:rgba(216,193,138,.5);background:#111418}
+.concierge-link-icon{width:28px;height:28px;border-radius:6px;background:rgba(216,193,138,.1);border:1px solid rgba(216,193,138,.2);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex:0 0 28px}
+.concierge-soon{color:#5C5848;font:400 .7rem/1.5 'Azeret Mono','Courier New',monospace;text-align:center;padding-bottom:4px}
+@media(max-width:420px){.concierge-panel{width:calc(100vw - 32px)}.concierge-wrap{bottom:20px;right:16px}}`;
+
+  const style = document.createElement('style');
+  style.textContent = CSS;
+  document.head.appendChild(style);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'concierge-wrap';
+  wrap.innerHTML = `
+    <div class="concierge-panel" id="concierge-panel" hidden role="dialog" aria-modal="true" aria-label="Concierge">
+      <div class="concierge-head">
+        <div class="concierge-head-left">
+          <div class="concierge-avatar" aria-hidden="true">OP</div>
+          <div>
+            <div class="concierge-title">OP Concierge</div>
+            <div class="concierge-sub">Option Principal AI</div>
+          </div>
+        </div>
+        <button class="concierge-close" id="concierge-close" aria-label="Close concierge panel">&#x2715;</button>
+      </div>
+      <div class="concierge-body">
+        <div class="concierge-msg">
+          <strong>HELLO FROM OP</strong>
+          Questions about our alerts, plans or autotrading? We reply personally — usually the same day during market hours.
+        </div>
+        <div class="concierge-actions">
+          <a class="concierge-link" href="contact.html"><span class="concierge-link-icon" aria-hidden="true">&#x2709;</span><span>Send us a message</span></a>
+          <a class="concierge-link" href="pricing.html"><span class="concierge-link-icon" aria-hidden="true">&#x25A6;</span><span>View plans &amp; pricing</span></a>
+          <a class="concierge-link" href="track-record.html"><span class="concierge-link-icon" aria-hidden="true">&#x25BA;</span><span>See our track record</span></a>
+        </div>
+        <p class="concierge-soon">AI chat assistant &mdash; coming soon</p>
+      </div>
+    </div>
+    <button class="concierge-btn" id="concierge-btn" aria-expanded="false" aria-controls="concierge-panel" aria-label="Open concierge">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>`;
+  document.body.appendChild(wrap);
+
+  const btn   = document.getElementById('concierge-btn');
+  const panel = document.getElementById('concierge-panel');
+  const close = document.getElementById('concierge-close');
+
+  const openBot  = () => { panel.hidden = false; btn.setAttribute('aria-expanded', 'true');  close.focus(); };
+  const closeBot = () => { panel.hidden = true;  btn.setAttribute('aria-expanded', 'false'); btn.focus(); };
+
+  btn.addEventListener('click', () => panel.hidden ? openBot() : closeBot());
+  close.addEventListener('click', closeBot);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) closeBot(); });
+})();
+
 /* ---------- Inbox tabs (arrow keys move between tabs) ---------- */
 (() => {
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];

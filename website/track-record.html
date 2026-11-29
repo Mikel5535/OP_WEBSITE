@@ -4,20 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Option Principal AI — Track Record</title>
+<meta name="description" content="Review Option Principal AI's reported options trade history, results and risk disclosures.">
+<link rel="canonical" href="https://optionprincipal.ai/track-record.html">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
- :root { --gold:#e6c88f; --ink:#f3eee6; --bg:#1c1c2a; --card:#2a2a3a; --line:rgba(230,200,143,.30); --muted:rgba(243,238,230,.62); --pos:#5FBF77; --neg:#E5635A; }
+ :root { --gold:#D8C18A; --ink:#F0EDE6; --bg:#0A0C0F; --card:#111418; --line:rgba(216,193,138,.25); --muted:#A09880; --pos:#4CAF7D; --neg:#E05050; }
  * { box-sizing:border-box; }
- body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif; }
+ body { margin:0; background:var(--bg); color:var(--ink); font-family:"Libre Baskerville",Georgia,serif; }
  .wrap { max-width:1180px; margin:0 auto; padding:40px 32px 32px; }
- .eyebrow { font-family:ui-monospace,"SFMono-Regular",Consolas,monospace; color:var(--gold); font-size:13px; letter-spacing:4px; font-weight:700; text-transform:uppercase; }
- h1 { font-family:"Fraunces",Georgia,"Times New Roman",serif; font-size:44px; line-height:1.08; margin:10px 0 8px; font-weight:700; }
+ .eyebrow { font-family:"Azeret Mono","Courier New",monospace; color:var(--gold); font-size:13px; letter-spacing:4px; font-weight:700; text-transform:uppercase; }
+ h1 { font-family:"Azeret Mono","Courier New",monospace; font-size:clamp(32px,4vw,44px); line-height:1.12; margin:10px 0 8px; font-weight:700; }
  .lede { color:var(--muted); font-size:17px; margin:0 0 28px; max-width:720px; line-height:1.55; }
  .groups { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:28px; }
  .group-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
  .group-head .sub { color:var(--muted); font-size:13px; }
  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
  .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; }
- .stat .val { font-family:"Fraunces",Georgia,serif; font-size:30px; font-weight:700; color:var(--gold); line-height:1.1; }
+ .stat .val { font-family:"Azeret Mono","Courier New",monospace; font-size:30px; font-weight:700; color:var(--gold); line-height:1.1; font-variant-numeric:tabular-nums; }
  .stat .val.pos { color:var(--pos); } .stat .val.neg { color:var(--neg); }
  .stat .lbl { color:var(--muted); font-size:13px; margin-top:6px; }
  .log { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
@@ -25,19 +31,42 @@
  .log-head .sub { color:var(--muted); font-size:13px; }
  .scroll { max-height:340px; overflow:auto; }
  table { width:100%; border-collapse:collapse; font-size:13px; min-width:900px; }
- th { position:sticky; top:0; background:#323244; color:var(--gold); text-align:left; font-weight:600; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:9px 10px; }
+ th { position:sticky; top:0; background:#1A1E24; color:var(--gold); text-align:left; font-weight:600; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:9px 10px; }
  td { padding:8px 10px; border-top:1px solid rgba(243,238,230,.07); white-space:nowrap; }
  td.note-c { white-space:normal; color:var(--muted); min-width:240px; }
- tbody tr:hover td { background:rgba(230,200,143,.06); }
+ tbody tr:hover td { background:rgba(216,193,138,.06); }
  .r { text-align:right; } .num { color:var(--muted); } .tk { font-weight:700; }
  .win { color:var(--pos); font-weight:700; } .loss { color:var(--neg); font-weight:700; }
  .half { color:var(--gold); font-size:11px; font-weight:700; letter-spacing:1px; }
  .fine { color:var(--muted); font-size:12px; line-height:1.55; margin-top:16px; }
  @media (max-width:900px) { .groups { grid-template-columns:1fr; } h1 { font-size:34px; } }
  @media (max-width:520px) { .wrap { padding:28px 16px; } .grid { grid-template-columns:repeat(2,1fr); } .stat .val { font-size:24px; } }
+ .concierge-wrap{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+ .concierge-btn{width:56px;height:56px;border-radius:50%;background:#111418;border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(230,200,143,.18),0 4px 20px rgba(0,0,0,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.3rem;transition:box-shadow .25s,transform .25s}
+ .concierge-btn:hover{box-shadow:0 0 0 6px rgba(230,200,143,.28),0 6px 28px rgba(0,0,0,.65);transform:translateY(-2px)}
+ .concierge-btn[aria-expanded=true]{background:var(--gold);color:#1c1c2a}
+ .concierge-panel{width:320px;background:#2a2a3a;border:1px solid rgba(230,200,143,.35);border-radius:16px;box-shadow:0 8px 48px rgba(0,0,0,.7);overflow:hidden;transform-origin:bottom right;animation:bot-open .28s cubic-bezier(.16,1,.3,1) both}
+ .concierge-panel[hidden]{display:none}
+ @keyframes bot-open{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+ .concierge-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(230,200,143,.15);background:#1c1c2a}
+ .concierge-head-left{display:flex;align-items:center;gap:10px}
+ .concierge-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#1c1c2a;font:700 1rem monospace;flex:0 0 34px}
+ .concierge-title{color:var(--ink);font:600 .78rem/1.3 monospace}
+ .concierge-sub{color:var(--muted);font:400 .68rem/1.4 monospace;margin-top:2px}
+ .concierge-close{width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid rgba(230,200,143,.2);cursor:pointer;color:var(--muted);font-size:.85rem;display:flex;align-items:center;justify-content:center}
+ .concierge-body{padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+ .concierge-msg{background:#1c1c2a;border:1px solid rgba(230,200,143,.15);border-radius:10px;padding:14px;color:var(--muted);font-size:.83rem;line-height:1.65}
+ .concierge-msg strong{display:block;color:var(--ink);font-size:.72rem;letter-spacing:.1em;margin-bottom:6px}
+ .concierge-actions{display:flex;flex-direction:column;gap:8px}
+ .concierge-link{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(230,200,143,.2);border-radius:8px;background:#1c1c2a;color:var(--gold);font:500 .75rem/1.3 monospace;text-decoration:none}
+ .concierge-link:hover{border-color:rgba(230,200,143,.5);background:#2a2a3a}
+ .concierge-link-icon{width:28px;height:28px;border-radius:6px;background:rgba(230,200,143,.1);border:1px solid rgba(230,200,143,.2);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex:0 0 28px}
+ .concierge-soon{color:rgba(243,238,230,.35);font-size:.7rem;text-align:center;padding-bottom:4px}
+ @media(max-width:420px){.concierge-panel{width:calc(100vw - 32px)}.concierge-wrap{bottom:20px;right:16px}}
 </style>
 </head>
 <body>
+<nav class="track-nav" aria-label="Main navigation"><a href="/">Optionprincipal AI</a><span><a href="how-we-do-it.html">How We Do It</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a></span></nav>
 <div class="wrap">
  <div class="eyebrow">Our Track Record</div>
  <h1>Every trade on the record.</h1>
@@ -161,5 +190,39 @@
 
  <p class="fine">HALF-size trades are counted at full size above; adjusted for the nine HALF-size trades, net P/L since inception is +$855 (October: +$848). AIQ (#40) is excluded pending confirmed fills. Open positions are not included until closed. Subscriber fills will differ by broker and timing. Past performance does not guarantee future results. Options involve risk and are not suitable for all investors. This is not investment advice.</p>
 </div>
+<footer class="track-footer" aria-label="Footer"><a href="/">Home</a><a href="how-we-do-it.html">How We Do It</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a><a href="disclosures.html">Disclosures</a></footer>
+<div class="concierge-wrap" id="concierge-wrap">
+  <div class="concierge-panel" id="concierge-panel" hidden role="dialog" aria-modal="true" aria-label="Concierge">
+    <div class="concierge-head">
+      <div class="concierge-head-left">
+        <div class="concierge-avatar">OP</div>
+        <div><div class="concierge-title">OP Concierge</div><div class="concierge-sub">Option Principal AI</div></div>
+      </div>
+      <button class="concierge-close" id="concierge-close" aria-label="Close concierge panel">&#x2715;</button>
+    </div>
+    <div class="concierge-body">
+      <div class="concierge-msg"><strong>HELLO FROM OP</strong>Questions about our alerts, plans or autotrading? We reply personally — usually the same day during market hours.</div>
+      <div class="concierge-actions">
+        <a class="concierge-link" href="contact.html"><span class="concierge-link-icon">&#x2709;</span><span>Send us a message</span></a>
+        <a class="concierge-link" href="pricing.html"><span class="concierge-link-icon">&#x25A6;</span><span>View plans &amp; pricing</span></a>
+        <a class="concierge-link" href="/"><span class="concierge-link-icon">&#x25BA;</span><span>Return to home</span></a>
+      </div>
+      <p class="concierge-soon">AI chat assistant &mdash; coming soon</p>
+    </div>
+  </div>
+  <button class="concierge-btn" id="concierge-btn" aria-expanded="false" aria-controls="concierge-panel" aria-label="Open concierge">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('concierge-btn'),panel=document.getElementById('concierge-panel'),close=document.getElementById('concierge-close');
+  function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');close.focus();}
+  function shut(){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();}
+  btn.addEventListener('click',function(){panel.hidden?open():shut();});
+  close.addEventListener('click',shut);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)shut();});
+})();
+</script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // The spinning globe: alert routes from North Palm Beach to traders worldwide.
 // d3-geo draws the sphere on a canvas; drag to spin, it keeps turning on its own.
-import * as d3 from 'https://cdn.jsdelivr.net/npm/d3@7/+esm';
-import { feature } from 'https://cdn.jsdelivr.net/npm/topojson-client@3/+esm';
+// d3 and topojson loaded as global scripts in index.html
+var feature = topojson.feature;
 
 const canvas = document.getElementById('globe');
 const ctx = canvas.getContext('2d');

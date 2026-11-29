@@ -62,28 +62,31 @@ html{scroll-padding-top:112px}
 @media (max-width:420px){.nav-content{gap:10px}.logo{font-size:15px;gap:8px}.logo-icon{width:36px;height:36px}.btn-primary{padding:8px 13px;font-size:13.5px}}
 @media (max-width:620px){.hero-auto{padding:20px;margin-top:28px}}
 
+/* Globe section: colour trial — warm charcoal #464342 vs default canvas #1c1c2a */
+#global{background:#464342}
+
 /* Company section (from Site5 draft): dusk skyline under dusk blue, champagne-edged glass cards */
 section.s.company{padding:60px 0 70px}
 .company{border-top:2px solid var(--line-strong);box-shadow:inset 0 1px 0 rgba(0,0,0,.6),0 -10px 28px rgba(0,0,0,.55);background:
-  linear-gradient(180deg,var(--canvas) 0%,rgba(28,28,42,.82) 18%,rgba(28,28,42,.78) 82%,var(--canvas) 100%),
+  linear-gradient(180deg,var(--canvas) 0%,rgba(19,19,29,.12) 18%,rgba(19,19,29,.10) 82%,var(--canvas) 100%),
+  radial-gradient(ellipse 70% 50% at 50% 50%,rgba(19,19,29,.32) 0%,rgba(19,19,29,0) 80%),
   url("assets/skyline-dusk.jpg") center/cover no-repeat}
 .company-h{max-width:24ch;margin-inline:auto;text-align:center;font-size:clamp(30px,3.6vw,46px);text-shadow:var(--tshadow)}
 .company-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
-.company-card{display:flex;gap:18px;align-items:flex-start;padding:28px 26px;border:1px solid var(--line);border-radius:20px;background:rgba(28,28,42,.84)}
-/* Reveal, tuned for smoothness (Oct 14, 2026): heading drops in from above, cards rise from below
-   one after another. No backdrop blur on the cards (re-blurring the skyline every frame was the
-   jank; the slightly more solid fill looks the same), shorter travel, a soft ease-out-quint curve,
-   and the compositor is told in advance what will move. The hover lift uses `translate` so it
-   doesn't fight the rise on `transform`. */
+.company-card{display:flex;gap:18px;align-items:flex-start;padding:28px 26px;border:1px solid var(--line);border-radius:20px;background:rgba(28,28,42,.93)}
 .company{--rise:cubic-bezier(.22,1,.36,1)}
-.company-grid.reveal > .company-card,.company-grid.reveal.done > .company-card{opacity:0;transform:translate3d(0,90px,0);will-change:transform,opacity;transition:opacity 1.1s var(--rise) var(--d,.25s),transform 1.4s var(--rise) var(--d,.25s),border-color .35s var(--ease-out),translate .35s var(--ease-out)}
+/* Hidden state only before .in fires — do NOT list .done here so adding done mid-animation
+   can't conflict with the .in target and disrupt a still-running transition. */
+.company-grid.reveal > .company-card{opacity:0;transform:translate3d(0,44px,0);will-change:transform,opacity;transition:opacity 1s var(--rise) var(--d,.18s),transform 1s var(--rise) var(--d,.18s),border-color .35s var(--ease-out),translate .35s var(--ease-out)}
 .company-grid.reveal.in > .company-card{opacity:1;transform:none}
-.company-grid > .company-card:nth-child(2){--d:.35s}
-.company-grid > .company-card:nth-child(3){--d:.45s}
-.company-grid > .company-card:nth-child(4){--d:.55s}
-.company-grid > .company-card:nth-child(5){--d:.65s}
-.company-grid > .company-card:nth-child(6){--d:.75s}
-.reveal > .company-h,.reveal.done > .company-h{opacity:0;transform:translate3d(0,-60px,0);will-change:transform,opacity;transition:opacity 1.1s var(--rise) .1s,transform 1.4s var(--rise) .1s}
+/* Reset stagger delays after animation ends so a re-entry would be instant */
+.company-grid.reveal.done > .company-card{transition-delay:0s}
+.company-grid > .company-card:nth-child(2){--d:.28s}
+.company-grid > .company-card:nth-child(3){--d:.38s}
+.company-grid > .company-card:nth-child(4){--d:.48s}
+.company-grid > .company-card:nth-child(5){--d:.58s}
+.company-grid > .company-card:nth-child(6){--d:.68s}
+.reveal > .company-h{opacity:0;transform:translate3d(0,-32px,0);will-change:transform,opacity;transition:opacity 1s var(--rise) .08s,transform 1s var(--rise) .08s}
 .reveal.in > .company-h{opacity:1;transform:none}
 .company-card:hover{border-color:var(--line-strong);translate:0 -3px}
 @media (prefers-reduced-motion:reduce){.company-grid.reveal > .company-card,.reveal > .company-h{opacity:1;transform:none}}
@@ -156,31 +159,7 @@ section.s.company{padding:60px 0 70px}
   </section>
 <!-- END PAGE 1: HERO -->
 
-<!-- ======================================================================
-     START PAGE 2: COMPANY  six cards, from Site5 draft  (#company)
-     ====================================================================== -->
-<section class="s company" id="company">
-  <div class="wrap">
-    <div class="reveal">
-      <h2 class="company-h">Our Company has been investing in diversity, equity, and inclusion</h2>
-    </div>
-    <div class="company-grid reveal">
-      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
-      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
-      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
-      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
-      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
-      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
-    </div>
-  </div>
-</section>
-<!-- END PAGE 2: COMPANY -->
-
-<!-- PAGE 3: LIGHTHOUSE parked in snippets/ (page3-lighthouse.html = full original, page3-lighthouse-trimmed.html = no 'guiding light' ending), Oct 14, 2026 -->
-
-<!-- ======================================================================
-     START PAGE 4: PROOF STRIP  four quick stats  (.strip)
-     ====================================================================== -->
+<!-- PROOF STRIP -->
 <div class="strip" aria-label="At a glance">
   <ul class="wrap">
     <li><b>10</b><span>tests every stock must pass</span></li>
@@ -189,11 +168,8 @@ section.s.company{padding:60px 0 70px}
     <li><b>Since 2002</b><span>guiding option traders</span></li>
   </ul>
 </div>
-<!-- END PAGE 4: PROOF STRIP -->
 
-<!-- ======================================================================
-     START PAGE 5: WHAT WE DO  spinning globe  (#global)
-     ====================================================================== -->
+<!-- WHAT WE DO: GLOBE + GLOBAL REACH (#global) -->
 <section class="s" id="global">
   <div class="wrap globe-grid">
     <div class="globe-box">
@@ -217,7 +193,6 @@ section.s.company{padding:60px 0 70px}
     </div>
   </div>
 </section>
-<!-- END PAGE 5: WHAT WE DO -->
 
 <!-- ======================================================================
      START PAGE 6: HOW OUR AI WORKS  (#ai)
@@ -401,8 +376,70 @@ section.s.company{padding:60px 0 70px}
     </div>
   </div>
 </section>
-<!-- END PAGE 7: RULES + SAMPLE ALERT -->
+<!-- END RULES + SAMPLE ALERT -->
 
+<!-- OUR COMPANY HAS... (#company) -->
+<section class="s company" id="company">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 class="company-h">Our Company has been investing in diversity, equity, and inclusion</h2>
+    </div>
+    <div class="company-grid reveal">
+      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
+      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
+      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
+      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
+      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
+      <div class="company-card"><svg class="company-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.5l-5.6 4.6L18.2 22 12 17.8 5.8 22l1.8-7.9L2 9.5l7.4-.6z" fill="currentColor"/></svg><p>Comfort produce husband boy her had hearing. Law others theirs passed but wishes. You day real less till dear read. Considered use dispatched melancholy sympathize discretion led.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (#faq) -->
+<section class="s" id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Questions</span>
+      <h2 style="margin-top:18px">Straight answers.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Do you trade your own alerts?</summary><p>Yes. Every trade we recommend, we place ourselves in our own account at Schwab. The fill price on your alert is the price we actually got.</p></details>
+      <details><summary>Do you show your losing trades?</summary><p>Yes. Every closed trade goes on the record with its actual entry and exit fills, winners and losers alike. Losses are part of trading. Small, planned losses are how we stay in the game.</p></details>
+      <details><summary>What is a bull call debit spread?</summary><p>You buy one call and sell another at a higher strike, same expiry. It costs less than buying the call alone, and the most you can lose is what you paid to open it. The most you can make is the gap between the strikes minus that cost.</p></details>
+      <details><summary>How much money do I need?</summary><p>Spreads keep the cost per trade low, often a few hundred dollars per contract. Size every trade to your own account and never risk money you can't afford to lose.</p></details>
+      <details><summary>How fast do the alerts arrive?</summary><p>By email, the moment we act. You get the alert as we open or close a trade, then a confirmation with our actual fill prices, so you know exactly where we got in and out.</p></details>
+      <details><summary>Where does the AI end and the human begin?</summary><p>Our Python scanners and Claude do the searching, grading, pricing and checking, and a Bulkowski chart-pattern agent is in development. Mike Lesko reviews every setup and makes the final decision on every trade.</p></details>
+      <details><summary>Can I get alerts in my own language?</summary><p>Yes. Tell us your language when you sign up and your alerts and reports arrive translated. The numbers never change.</p></details>
+      <details><summary>Can an autotrader place the trades for me?</summary><p>Yes, through the autotrading services we work with. Ask us and we'll walk you through the setup.</p></details>
+      <details><summary>Is this personal financial advice?</summary><p>No. We publish our own trades and our reasons for them. What you trade, and how much, is always your decision.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- GOOGLE ACCOUNT CAPTURE GATEWAY (#gateway) — PLACEHOLDER -->
+<section class="s" id="gateway" style="text-align:center">
+  <div class="wrap" style="max-width:520px">
+    <div class="reveal">
+      <span class="kicker">One step</span>
+      <h2 style="margin-top:18px">Save your seat.</h2>
+      <p class="lede" style="margin-top:18px">Sign in with Google so we can personalize your alerts in your language and remember your plan preference. It takes seconds.</p>
+      <div style="margin:36px auto 0;padding:32px 28px;background:rgba(28,28,42,.85);border:1px solid rgba(230,200,143,.25);border-radius:20px;max-width:380px">
+        <!-- PLACEHOLDER: replace with real Google OAuth button -->
+        <button style="display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding:14px 22px;background:#fff;color:#3c4043;font:600 16px/1 var(--body,system-ui);border:none;border-radius:12px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)" aria-label="Sign in with Google (coming soon)">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+        <p style="margin:18px 0 0;font-size:13px;color:rgba(243,238,230,.55)">We only use your email and display name. No posting, no spam.</p>
+        <div style="margin-top:18px;border-top:1px solid rgba(230,200,143,.15);padding-top:14px">
+          <a href="#track" style="font-size:13px;color:rgba(230,200,143,.7);text-decoration:none">Skip for now &rarr;</a>
+        </div>
+      </div>
+      <p style="margin-top:14px;font-size:11px;color:rgba(243,238,230,.3);letter-spacing:.08em;text-transform:uppercase">Placeholder &mdash; Google OAuth coming soon</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK RECORD (#track) -->
 <!-- ======================================================================
      START PAGE 8: TRACK RECORD  (#track)
      ====================================================================== -->
@@ -656,34 +693,10 @@ section.s.company{padding:60px 0 70px}
     </div>
   </div>
 </section>
-<!-- END PAGE 9: PRICING -->
+<!-- END PRICING -->
 
 <!-- ======================================================================
-     START PAGE 10: FAQ  (#faq)
-     ====================================================================== -->
-<section class="s" id="faq" style="padding-top:40px">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="kicker">Questions</span>
-      <h2 style="margin-top:18px">Straight answers.</h2>
-    </div>
-    <div class="faq">
-      <details><summary>Do you trade your own alerts?</summary><p>Yes. Every trade we recommend, we place ourselves in our own account at Schwab. The fill price on your alert is the price we actually got.</p></details>
-      <details><summary>Do you show your losing trades?</summary><p>Yes. Every closed trade goes on the record with its actual entry and exit fills, winners and losers alike. Losses are part of trading. Small, planned losses are how we stay in the game.</p></details>
-      <details><summary>What is a bull call debit spread?</summary><p>You buy one call and sell another at a higher strike, same expiry. It costs less than buying the call alone, and the most you can lose is what you paid to open it. The most you can make is the gap between the strikes minus that cost.</p></details>
-      <details><summary>How much money do I need?</summary><p>Spreads keep the cost per trade low, often a few hundred dollars per contract. Size every trade to your own account and never risk money you can't afford to lose.</p></details>
-      <details><summary>How fast do the alerts arrive?</summary><p>By email, the moment we act. You get the alert as we open or close a trade, then a confirmation with our actual fill prices, so you know exactly where we got in and out.</p></details>
-      <details><summary>Where does the AI end and the human begin?</summary><p>Our Python scanners and Claude do the searching, grading, pricing and checking, and a Bulkowski chart-pattern agent is in development. Mike Lesko reviews every setup and makes the final decision on every trade.</p></details>
-      <details><summary>Can I get alerts in my own language?</summary><p>Yes. Tell us your language when you sign up and your alerts and reports arrive translated. The numbers never change.</p></details>
-      <details><summary>Can an autotrader place the trades for me?</summary><p>Yes, through the autotrading services we work with. Ask us and we'll walk you through the setup.</p></details>
-      <details><summary>Is this personal financial advice?</summary><p>No. We publish our own trades and our reasons for them. What you trade, and how much, is always your decision.</p></details>
-    </div>
-  </div>
-</section>
-<!-- END PAGE 10: FAQ -->
-
-<!-- ======================================================================
-     START PAGE 11: CONTACT  (#contact)
+     START CONTACT  (#contact)
      ====================================================================== -->
 <section class="s" id="contact">
   <div class="wrap contact">
@@ -746,6 +759,8 @@ section.s.company{padding:60px 0 70px}
      ====================================================================== -->
 
 <script src="assets/main.js?v=20261014a"></script>
-<script type="module" src="assets/globe.js?v=20261024c"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="assets/globe.js?v=20261025a"></script>
 </body>
 </html>
