@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=20261024c">
 <style>
+@font-face{font-family:'Chanson Heavy SF Bold';src:url('assets/ChansonHeavySFBold.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
 /* Home page (Mike's ind11ex.html, Oct 7, 2026): navbar + skyline hero. Dusk + champagne look, colours from the hero photo. */
 .navbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(28,28,42,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.25)}
 .navbar.solid{background:rgba(28,28,42,.65)}
@@ -46,7 +47,7 @@ html{scroll-padding-top:112px}
 .hero-content{display:flex;flex-direction:column;align-items:center;text-align:center;padding:124px 0 48px}
 .hero-content .badge{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border:1px solid rgba(230,200,143,.55);border-radius:999px;background:rgba(19,19,29,.62);backdrop-filter:blur(8px);font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#e6c88f;animation:skyup .9s var(--ease-out) .2s both}
 .hero-content .badge-dot{flex:0 0 8px;height:8px;border-radius:50%;background:#e6c88f;animation:dotpulse 2.2s ease-out infinite}
-.hero-content h1{margin-top:26px;font-size:clamp(40px,calc(8vw - 6px),106px);line-height:1;letter-spacing:-.02em;max-width:12ch;text-shadow:var(--tshadow);animation:skyup 1s var(--ease-out) .35s both}
+.hero-content h1{margin-top:26px;font-size:clamp(30px,calc(8vw - 16px),96px);line-height:1;letter-spacing:-.02em;max-width:12ch;text-shadow:var(--tshadow);animation:skyup 1s var(--ease-out) .35s both;font-family:Georgia,serif;text-transform:uppercase}
 /* Autotraders bar on the first page: same look as before, slightly shorter */
 .hero-auto{width:100%;max-width:1000px;margin-top:36px;padding:22px 32px;gap:28px;text-align:left;backdrop-filter:blur(8px);animation:skyup 1s var(--ease-out) .5s both}
 .hero-auto h3{margin-top:8px;font-size:24px}
@@ -62,8 +63,20 @@ html{scroll-padding-top:112px}
 @media (max-width:420px){.nav-content{gap:10px}.logo{font-size:15px;gap:8px}.logo-icon{width:36px;height:36px}.btn-primary{padding:8px 13px;font-size:13.5px}}
 @media (max-width:620px){.hero-auto{padding:20px;margin-top:28px}}
 
-/* Globe section: colour trial — warm charcoal #464342 vs default canvas #1c1c2a */
-#global{background:#464342}
+/* Globe section: Gamma-matched palette — warm dark brown, amber headings, warm off-white text */
+#global{background:#2a2520}
+#global h2{color:#c8956c;font-family:Georgia,serif;font-weight:700}
+#global .kicker{color:#c8956c;opacity:.85}
+#global .lede{color:#c8bfb0}
+#global .points li{color:#c8bfb0}
+#global .points b{color:#e8ddd0}
+#global .points li::before{background:#c8956c}
+#global .translate{background:#38322d;border-color:rgba(200,149,108,.3);color:#c8bfb0}
+#global .translate .kicker{color:#c8956c}
+#global .tr-line{color:#e8ddd0;font-size:17px;margin-top:10px}
+#global .tr-lang{color:rgba(200,191,176,.55);font-size:12px}
+#global .globe-hint{color:rgba(200,191,176,.5)}
+#global .globe-box::before{background:radial-gradient(circle at 50% 50%,rgba(200,149,108,.2),transparent 62%)}
 
 /* Company section (from Site5 draft): dusk skyline under dusk blue, champagne-edged glass cards */
 section.s.company{padding:60px 0 70px}
@@ -158,6 +171,187 @@ section.s.company{padding:60px 0 70px}
     </div>
   </section>
 <!-- END PAGE 1: HERO -->
+
+<!-- ======================================================================
+     START PAGE 2: BUSINESS EXPLAINER  (#explainer)
+     ====================================================================== -->
+<style>
+/* ---- PAGE 2: BUSINESS EXPLAINER ---- */
+#explainer{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:100px 0 80px;
+  isolation:isolate;
+}
+#explainer .city-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+#explainer>.container{position:relative;z-index:1}
+#explainer .exp-glow-1,#explainer .exp-glow-2{z-index:1}
+#explainer .city-layer{
+  position:absolute;inset:-8%;width:116%;height:116%;
+  object-fit:cover;
+  animation:cityDrift 12s ease-in-out infinite alternate;
+  filter:brightness(.82) saturate(1.3);
+}
+#explainer .city-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(13,13,22,.55) 0%,rgba(13,13,22,.08) 35%,rgba(13,13,22,.12) 70%,rgba(13,13,22,.72) 100%),
+    radial-gradient(ellipse 80% 60% at 50% 50%,rgba(13,13,22,.18) 0%,transparent 75%);
+}
+#explainer .city-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+#explainer .city-grid{
+  position:absolute;inset:0;opacity:.14;
+  background-image:linear-gradient(rgba(230,200,143,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(230,200,143,.55) 1px,transparent 1px);
+  background-size:88px 88px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 55%,#000 15%,transparent 80%);
+  mask-image:radial-gradient(ellipse 85% 70% at 50% 55%,#000 15%,transparent 80%);
+  animation:gridPulse 6s ease-in-out infinite alternate;
+}
+@keyframes cityDrift{0%{transform:scale(1.08) translate(0,0)}33%{transform:scale(1.12) translate(-1.2%,.8%)}66%{transform:scale(1.10) translate(.8%,-.6%)}100%{transform:scale(1.14) translate(-.6%,1%)}}
+@keyframes gridPulse{from{opacity:.12}to{opacity:.22}}
+#explainer .exp-head{text-align:center;margin-bottom:64px}
+#explainer .exp-head .kicker{color:var(--accent)}
+#explainer .exp-head h2{margin-top:18px;font-size:clamp(32px,4.2vw,58px);max-width:none;text-shadow:var(--tshadow);color:#f6f2ea}
+#explainer .exp-head p{margin-top:18px;color:rgba(246,242,234,.7);font-size:18px;max-width:56ch;margin-inline:auto}
+#explainer .exp-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:28px;
+  perspective:1200px;max-width:1100px;margin-inline:auto;
+  width:min(1100px,calc(100% - 48px));
+}
+#explainer .exp-card{
+  position:relative;padding:14px 36px 11px;border-radius:20px;
+  background:#2A2520;border:1px solid rgba(230,200,143,.30);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 2px 1px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.35),0 32px 64px rgba(0,0,0,.28),inset 0 1px 0 rgba(230,200,143,.18);
+  transform:perspective(900px) rotateX(4deg) rotateY(0deg) translateZ(0);
+  transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1),border-color .4s ease,opacity .9s cubic-bezier(.22,1,.36,1) var(--cd,.12s),translate .9s cubic-bezier(.22,1,.36,1) var(--cd,.12s);
+  opacity:0;translate:0 48px;
+}
+#explainer .exp-card.in{opacity:1;translate:0 0}
+#explainer .exp-card:nth-child(2){--cd:.22s}
+#explainer .exp-card:nth-child(3){--cd:.34s}
+#explainer .exp-card:nth-child(4){--cd:.46s}
+#explainer .exp-card:hover{
+  transform:perspective(900px) rotateX(-1deg) rotateY(2deg) translateZ(14px);
+  box-shadow:0 2px 1px rgba(0,0,0,.08),0 14px 36px rgba(0,0,0,.42),0 48px 80px rgba(0,0,0,.32),0 0 0 1px rgba(230,200,143,.55),inset 0 1px 0 rgba(230,200,143,.30);
+  border-color:rgba(230,200,143,.55);
+}
+#explainer .exp-card:nth-child(even):hover{transform:perspective(900px) rotateX(-1deg) rotateY(-2deg) translateZ(14px)}
+#explainer .exp-card::before{
+  content:"";position:absolute;top:0;left:28px;right:28px;height:2px;
+  border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:.7;transition:opacity .4s;
+}
+#explainer .exp-card:hover::before{opacity:1}
+#explainer .exp-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(230,200,143,.12);border:1px solid rgba(230,200,143,.35);
+  font:700 15px/1 var(--mono);color:var(--accent);margin-bottom:9px;
+  position:relative;z-index:1;
+}
+#explainer .exp-num::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(230,200,143,.15)}
+#explainer .exp-icon{
+  position:absolute;top:16px;right:36px;width:48px;height:48px;
+  color:rgba(230,200,143,.22);transition:color .4s;
+}
+#explainer .exp-card:hover .exp-icon{color:rgba(230,200,143,.45)}
+#explainer .exp-icon svg{width:100%;height:100%}
+#explainer .exp-card h3{font-size:22px;color:#f6f2ea;margin-bottom:14px;line-height:1.15}
+#explainer .exp-card p{color:rgba(195,192,205,.88);font-size:16px;line-height:1.65}
+#explainer .exp-tag{
+  display:inline-block;margin-top:22px;padding:5px 14px;border-radius:999px;
+  background:rgba(230,200,143,.10);border:1px solid rgba(230,200,143,.22);
+  font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+}
+#explainer .exp-glow-1{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(230,200,143,.10) 0%,transparent 68%);top:35%;left:10%;pointer-events:none;animation:glowFloat1 9s ease-in-out infinite alternate}
+#explainer .exp-glow-2{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(100,120,200,.12) 0%,transparent 68%);top:28%;right:8%;pointer-events:none;animation:glowFloat2 11s ease-in-out infinite alternate}
+@keyframes glowFloat1{from{transform:translate(0,0)}to{transform:translate(3%,5%)}}
+@keyframes glowFloat2{from{transform:translate(0,0)}to{transform:translate(-4%,3%)}}
+@media(max-width:860px){#explainer .exp-grid{grid-template-columns:1fr;gap:20px}#explainer .exp-card{transform:none}#explainer .exp-card:hover{transform:translateY(-4px)}}
+@media(max-width:520px){#explainer{padding:80px 0 60px}#explainer .exp-card{padding:30px 24px 28px}#explainer .exp-icon{top:28px;right:24px;width:36px;height:36px}}
+</style>
+
+<section id="explainer">
+  <div class="city-bg">
+    <video class="city-layer" autoplay muted loop playsinline>
+      <source src="assets/city-bg-60fps.mp4" type="video/mp4">
+    </video>
+    <div class="city-overlay"></div>
+    <div class="city-grid"></div>
+    <canvas class="city-canvas" id="cityCanvas"></canvas>
+  </div>
+  <div class="exp-glow-1" aria-hidden="true"></div>
+  <div class="exp-glow-2" aria-hidden="true"></div>
+
+  <div class="container" style="width:min(1180px,calc(100% - 48px));margin-inline:auto">
+    <div class="exp-head reveal">
+      <span class="kicker">How It Works</span>
+      <h2>One system. Four steps. Every alert.</h2>
+      <p>From raw market data to a trade in your inbox — here is exactly how Option Principal AI works.</p>
+    </div>
+
+    <div class="exp-grid" id="expGrid">
+      <div class="exp-card">
+        <span class="exp-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><path d="M24 10v14l9 5"/><path d="M10 24h4M34 24h4M24 10v4M24 38v-4"/></svg></span>
+        <div class="exp-num">01</div>
+        <h3>Continuous Market Scanning</h3>
+        <p>Our Python scanners run three times each trading day — 10:00 AM, 1:00 PM, and 2:30 PM ET — pulling live data from Schwab and TradingView to grade every stock against our 10-point Minerva criteria.</p>
+        <span class="exp-tag">3× daily · 100s of stocks</span>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 36L6 42V10a2 2 0 012-2h32a2 2 0 012 2v22a2 2 0 01-2 2H12z"/><path d="M17 20h14M17 26h9"/></svg></span>
+        <div class="exp-num">02</div>
+        <h3>AI Analysis &amp; Grading</h3>
+        <p>Every A+ setup that scores 8 or better is handed to Claude AI, which reads the chart directly in TradingView, writes the macro briefing, prices the spread, and flags earnings dates — before a human sees it.</p>
+        <span class="exp-tag">Minerva 10-point grade · Claude AI</span>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="7"/><path d="M8 42c2-8 8-13 16-13s14 5 16 13"/><path d="M34 20l5-5M34 26l5 3"/></svg></span>
+        <div class="exp-num">03</div>
+        <h3>Human Final Decision</h3>
+        <p>Mike Lesko — a trader since 2002 — reviews every AI-graded setup and makes the final call. Every alert we send, we place in our own Schwab account first. We trade it before you see it.</p>
+        <span class="exp-tag">MK-tagged · traded in our own account</span>
+      </div>
+      <div class="exp-card">
+        <span class="exp-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 16l18 12 18-12"/><path d="M20 28l-4 4M28 28l4 4"/></svg></span>
+        <div class="exp-num">04</div>
+        <h3>Your Alert, Delivered Instantly</h3>
+        <p>The moment we act, your inbox gets the full picture: ticker, strikes, our actual fill price, stop loss, target, breakeven, earnings date — and the reason why. In your language if you need it.</p>
+        <span class="exp-tag">Instant email · any language on request</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var canvas=document.getElementById('cityCanvas');
+  if(!canvas)return;
+  var ctx=canvas.getContext('2d');
+  var lights=[];
+  var W,H;
+  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+  window.addEventListener('resize',resize);resize();
+  function seedLights(n){lights=[];for(var i=0;i<n;i++){var col=Math.random()<.55?'#e6c88f':Math.random()<.5?'#c8d8f0':'#ffffff';lights.push({x:Math.random(),y:.34+Math.random()*.62,s:1+Math.random()*2.2,a:0.1+Math.random()*.8,spd:.004+Math.random()*.012,phase:Math.random()*Math.PI*2,col:col});}}
+  seedLights(220);
+  function draw(t){ctx.clearRect(0,0,W,H);for(var i=0;i<lights.length;i++){var l=lights[i];var flicker=.72+.28*Math.sin(t*.001*l.spd*120+l.phase);ctx.globalAlpha=l.a*flicker;ctx.fillStyle=l.col;ctx.beginPath();ctx.rect(l.x*W-l.s*.5,l.y*H-l.s*.5,l.s,l.s);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(draw);}
+  draw(0);
+  var section=document.getElementById('explainer');
+  var cards=document.querySelectorAll('#expGrid .exp-card');
+  section.addEventListener('mousemove',function(e){var r=section.getBoundingClientRect();var mx=(e.clientX-r.left)/r.width-.5;var my=(e.clientY-r.top)/r.height-.5;cards.forEach(function(c,i){var sign=i%2===0?1:-1;c.style.transform='perspective(900px) rotateX('+(-my*5)+'deg) rotateY('+(mx*5*sign)+'deg) translateZ(8px)';});});
+  section.addEventListener('mouseleave',function(){cards.forEach(function(c){c.style.transform='perspective(900px) rotateX(4deg) rotateY(0deg) translateZ(0)';});});
+  var grid=document.getElementById('expGrid');
+  if(grid&&'IntersectionObserver' in window){new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.querySelectorAll('.exp-card').forEach(function(c){c.classList.add('in')});}});},{threshold:.18}).observe(grid);}else{if(grid)grid.querySelectorAll('.exp-card').forEach(function(c){c.classList.add('in');});}
+})();
+</script>
+<!-- END PAGE 2: BUSINESS EXPLAINER -->
 
 <!-- PROOF STRIP -->
 <div class="strip" aria-label="At a glance">
